@@ -180,3 +180,6 @@ textarea{min-height:90px;resize:vertical}
 @media(max-width:800px){.l-hero{grid-template-columns:1fr;padding-top:6px;gap:28px}.l-visual{min-height:340px}.l-ba{grid-template-columns:1fr}.l-arrow{display:flex;justify-content:center;transform:rotate(-90deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.rv.pre{opacity:1;transform:none}}
 @media(max-width:800px){.shell{grid-template-columns:minmax(0,1fr)}.main{margin:0}}
+.l-copy h1 em{background:var(--sun);padding:.04em .2em .1em;border-radius:.22em;line-height:1.2;display:inline-block;white-space:nowrap;margin:0 .04em}
+.nav{gap:10px;flex-wrap:nowrap}.nav .row{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;margin:0}
+@media(max-width:800px){.nav{padding:12px 0}.nav .logo{font-size:17px;gap:8px}.nav .logo i{width:32px;height:32px;font-size:17px;border-radius:10px}.nav .btn.sm{padding:8px 12px;font-size:13px;white-space:nowrap}.l-copy h1{line-height:1.55}}
