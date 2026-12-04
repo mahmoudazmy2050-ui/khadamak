@@ -22,18 +22,18 @@ function landing(){A.innerHTML=`
 <div class="row"><a class="btn alt sm" href="#/login">دخول</a><a class="btn sm" href="#/signup">جرّبه ببلاش</a></div></nav>
 <section class="hero"><div>
 <span class="badge">للمشاريع الصغيرة في مصر</span>
-<h1>موظف تسويق <em>في جيبك</em>، على واتساب</h1>
-<p>قوله إيه اللي عايزه بالمصري، وهو يكتبلك البوست والإعلان والرد على العميل ويظبطلك خطة الأسبوع. ومفيش حاجة تتنشر أو تتبعت غير لما إنت توافق.</p>
+<h1>موظف تسويق <em>في جيبك</em>، على كل قنواتك</h1>
+<p>نفس المساعد بيرد عليك على واتساب وماسنجر وإنستجرام. قوله إيه اللي عايزه بالمصري، وهو يكتبلك البوست والإعلان والرد على العميل ويظبطلك خطة الأسبوع. ومفيش حاجة تتنشر أو تتبعت غير لما إنت توافق.</p>
 <div class="row"><a class="btn" href="#/signup">ابدأ التجربة المجانية</a><a class="btn alt" href="#how">إزاي بيشتغل؟</a></div>
-<p class="note">24 ساعة تجربة مجانية. من غير كارت ولا دفع.</p></div>
+<div class="chs"><span>🟢 واتساب</span><span>🔵 ماسنجر</span><span>🟣 إنستجرام</span></div><p class="note">24 ساعة تجربة مجانية. من غير كارت ولا دفع.</p></div>
 <div class="phone"><div class="top">خدامك 🟢</div><div class="body">
 <div class="m u">عندي محل ورد في إسكندرية، عايز بوست للويك إند</div>
 <div class="m b">حاضر يا فندم. دي مسودة:<br>«ورد طازة لنهاية أسبوعك 🌷 اطلب النهارده وتوصلك لحد الباب في إسكندرية.»<br><b>أنشرها؟ ✅ ✏️ ❌</b></div>
 <div class="m u">عدّل: ضيف إن التوصيل ببلاش فوق 300 جنيه</div></div></div></section>
-<section class="sec"><h2>بيعمل إيه خدامك؟</h2><p class="sub">كل ده من محادثة واتساب واحدة.</p>
+<section class="sec"><h2>بيعمل إيه خدامك؟</h2><p class="sub">كل ده من محادثة واحدة، على واتساب أو ماسنجر أو إنستجرام.</p>
 <div class="grid">
 <div class="card"><div class="ic">✍️</div><h3>يكتبلك المحتوى</h3><p>بوستات وكابشنز وإعلانات وعروض بأسلوب نشاطك وبالمصري.</p></div>
-<div class="card"><div class="ic">💬</div><h3>يرد على العملاء</h3><p>الصق رسالة العميل ويطلعلك رد مهذب ومقنع. إنت تراجع وتبعت.</p></div>
+<div class="card"><div class="ic">💬</div><h3>يرد على العملاء</h3><p>ابعت رسالة العميل على أي قناة ويطلعلك رد مهذب ومقنع. إنت تراجع وتبعت.</p></div>
 <div class="card"><div class="ic">📅</div><h3>يخطط أسبوعك</h3><p>خطة أسبوع كاملة: إيه تنشر وإمتى، مناسبة لنشاطك.</p></div>
 <div class="card"><div class="ic">📊</div><h3>تقرير أسبوعي</h3><p>ملخص بسيط بإللي اتعمل وإيه اللي تعمله الأسبوع الجاي.</p></div>
 <div class="card"><div class="ic">🧠</div><h3>يفتكر نشاطك</h3><p>اكتب عن نشاطك مرة واحدة، وكل حاجة بعدها تشبهك.</p></div>
@@ -46,10 +46,11 @@ function landing(){A.innerHTML=`
 <section class="sec"><h2>الأسعار</h2><p class="sub">جرّب ببلاش الأول. وبعدها الباقة الشهرية بتتفعّل بتحويل إنستاباي.</p>
 <div class="price">
 <div class="card"><h3>تجربة مجانية</h3><div class="big">0 جنيه</div><ul><li>24 ساعة</li><li>${CONFIG.TRIAL_MESSAGES} طلب</li><li>كل المميزات</li></ul><a class="btn" href="#/signup">ابدأ</a></div>
-<div class="card"><h3>الباقة الشهرية</h3><div class="big">350 جنيه / شهر</div><ul><li>استخدام أكتر</li><li>كل القنوات</li><li>دعم مباشر</li></ul><p class="note">الدفع بتحويل إنستاباي، والتفعيل يدوي وغالبًا في نفس اليوم.</p><a class="btn" href="#/signup">ابدأ بالتجربة</a></div></div></section>
+<div class="card"><h3>الباقة الشهرية</h3><div class="big">350 جنيه / شهر</div><ul><li>استخدام أكتر</li><li>واتساب وماسنجر وإنستجرام</li><li>دعم مباشر</li></ul><p class="note">الدفع بتحويل إنستاباي، والتفعيل يدوي وغالبًا في نفس اليوم.</p><a class="btn" href="#/signup">ابدأ بالتجربة</a></div></div></section>
 <section class="sec"><h2>أسئلة بتتسأل</h2>
 <details><summary>هل بينشر من غير ما أوافق؟</summary><p>لأ. كل حاجة بتطلع مسودة وإنت اللي توافق أو تعدّل أو تلغي.</p></details>
 <details><summary>هل بيشتغل بالمصري؟</summary><p>أيوه، بالمصري وبالعربي الفصيح وبالإنجليزي لو عايز.</p></details>
+<details><summary>هل بيشتغل على أكتر من قناة؟</summary><p>أيوه. نفس المساعد بيرد على واتساب وماسنجر وإنستجرام، وبنفس حدود التجربة والباقة. اربط القنوات من صفحة «القنوات».</p></details>
 <details><summary>هل بينشر على صفحتي لوحده؟</summary><p>في النسخة دي لأ. بيجهزلك المحتوى وإنت تنسخه وتنشره. النشر المباشر ممكن يتضاف بعدين.</p></details>
 <details><summary>بياناتي فين؟</summary><p>في النسخة التجريبية بتفضل على جهازك إنت. مبنبعتهاش لأي حد.</p></details></section>
 <footer>© 2026 خدامك واتساب. مشروع من نقش للحلول المتكاملة.</footer></div>`}
@@ -122,7 +123,7 @@ return {text:GEN[kind](S.biz,u)}}
 
 /* ---------- App shell ---------- */
 function trialInfo(){const left=Math.max(0,Math.ceil((S.user.trialStart+CONFIG.TRIAL_DAYS*864e5-Date.now())/36e5));return{hours:left,msgs:Math.max(0,CONFIG.TRIAL_MESSAGES-S.used),over:S.plan==='paid'?false:(left<=0||S.used>=CONFIG.TRIAL_MESSAGES)}}
-function shell(active,html){const t=trialInfo();const L=[['app','المحادثة'],['tasks','المهام والموافقات'],['library','المكتبة'],['report','التقرير'],['biz','نشاطي'],['wa','واتساب'],['plans','الباقات']];
+function shell(active,html){const t=trialInfo();const L=[['app','المحادثة'],['tasks','المهام والموافقات'],['library','المكتبة'],['report','التقرير'],['biz','نشاطي'],['wa','القنوات'],['plans','الباقات']];
 A.innerHTML=`<div class="shell"><aside class="side"><a class="logo" href="#/"><i>خ</i> خدامك</a>${L.map(([k,n])=>`<a href="#/${k}" class="${k===active?'on':''}">${n}</a>`).join('')}
 <div class="trial">تجربة مجانية<br><b>${t.hours} ساعة</b> و <b>${t.msgs} طلب</b> متبقيين</div></aside><main class="main">${html}</main></div>`}
 function guard(){if(!S.user){go('#/signup');return false}if(!S.biz){go('#/onboard');return false}return true}
@@ -171,7 +172,7 @@ const tgCard=()=>CONFIG.TG_BOT?`<div class="item"><b>تيليجرام</b><p>${S.
 const chCards=()=>{let h=CONFIG.TG_BOT?'':'';const L=(t,msg,url,btn)=>`<div class="item"><b>${t}</b><p>${S.chLinked&&S.chLinked[t]?'حسابك مربوط ✅. ابعت لخدامك نفس الطلبات، وهيرد عليك بمسودة وأزرار موافقة.':msg}</p><a class="btn" target="_blank" rel="noopener" href="${url}">${btn}</a></div>`;
 if(CONFIG.MSG_PAGE)h+=L('ماسنجر','افتح المحادثة وابعت: <b style="direction:ltr;display:inline-block">ربط '+esc(S.linkCode)+'</b>','https://m.me/'+esc(CONFIG.MSG_PAGE),'افتح ماسنجر');
 if(CONFIG.IG_USER)h+=L('إنستجرام','افتح المحادثة وابعت: <b style="direction:ltr;display:inline-block">ربط '+esc(S.linkCode)+'</b>','https://ig.me/m/'+esc(CONFIG.IG_USER),'افتح إنستجرام');return h};
-function pageWA(){if(!guard())return;if(sb&&CONFIG.WA_NUMBER)return shell('wa',`<h1>واتساب</h1><div class="item"><p>${S.linked?'رقمك مربوط ✅. ابعت لخدامك على واتساب نفس الطلبات، وهيرد عليك بمسودة وأزرار موافقة.':'اربط رقمك: ابعت الرسالة دي على رقم خدامك على واتساب:'}</p>${S.linked?'':`<p><b style="font-size:24px;direction:ltr;display:inline-block">ربط ${esc(S.linkCode)}</b></p>`}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(CONFIG.WA_NUMBER)}${S.linked?'':'?text='+encodeURIComponent('ربط '+S.linkCode)}">افتح واتساب</a><p class="note">الرد بيكون في خلال 24 ساعة من آخر رسالة منك (بدون أي تكلفة).</p></div>${tgCard()}${chCards()}`);shell('wa',`<h1>واتساب</h1><div class="item"><p>ربط الرقم الرسمي (WhatsApp Business) بيتفعل في النسخة الجاية: بتبعت لخدامك على واتساب ويرد عليك بنفس المسودات والموافقات.</p><p><span class="tag">قريبًا</span></p><p class="note">لحد ما يتفعل، استخدم المحادثة هنا وانسخ النتيجة.</p></div>`)}
+function pageWA(){if(!guard())return;if(sb&&CONFIG.WA_NUMBER)return shell('wa',`<h1>القنوات</h1><p class="note">نفس المساعد على واتساب وماسنجر وإنستجرام. اربط اللي يناسبك.</p><div class="item"><b>واتساب</b><p>${S.linked?'رقمك مربوط ✅. ابعت لخدامك على واتساب نفس الطلبات، وهيرد عليك بمسودة وأزرار موافقة.':'اربط رقمك: ابعت الرسالة دي على رقم خدامك على واتساب:'}</p>${S.linked?'':`<p><b style="font-size:24px;direction:ltr;display:inline-block">ربط ${esc(S.linkCode)}</b></p>`}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(CONFIG.WA_NUMBER)}${S.linked?'':'?text='+encodeURIComponent('ربط '+S.linkCode)}">افتح واتساب</a><p class="note">الرد بيكون في خلال 24 ساعة من آخر رسالة منك (بدون أي تكلفة).</p></div>${tgCard()}${chCards()}`);shell('wa',`<h1>واتساب</h1><div class="item"><p>ربط الرقم الرسمي (WhatsApp Business) بيتفعل في النسخة الجاية: بتبعت لخدامك على واتساب ويرد عليك بنفس المسودات والموافقات.</p><p><span class="tag">قريبًا</span></p><p class="note">لحد ما يتفعل، استخدم المحادثة هنا وانسخ النتيجة.</p></div>`)}
 function pagePlans(){if(!guard())return;const t=trialInfo();const paid=S.plan==='paid';shell('plans',`<h1>الباقات</h1>${paid?'<div class="item"><b>الباقة الشهرية</b> <span class="tag ok">مفعّلة ✅</span><p>حسابك مفعّل. استمتع بخدامك.</p></div>':`<div class="item"><b>تجربة مجانية</b><p>متبقي ${t.hours} ساعة و ${t.msgs} طلب.</p></div>`}<div class="item"><b>الباقة الشهرية: 350 جنيه في الشهر</b><ol style="line-height:2"><li>حوّل 350 جنيه على إنستاباي لرقم <b style="direction:ltr;display:inline-block">01274316731</b>.</li><li>ابعت صورة التحويل على واتساب لنفس الرقم، ومعاها الإيميل اللي سجلت بيه.</li><li>بنفعّل حسابك.</li></ol><p class="note">التفعيل يدوي، وغالبًا بيتم في نفس اليوم. مفيش أي خصم تلقائي ولا بيانات كارت على الموقع.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/201274316731?text=${encodeURIComponent('عملت تحويل إنستاباي للباقة الشهرية. الإيميل: '+(S.user.email||''))}">ابعت صورة التحويل على واتساب</a></div>`)}
 
 const R={'/':landing,'/signup':signup,'/login':login,'/onboard':onboard,'/app':pageChat,'/tasks':pageTasks,'/library':pageLib,'/report':pageReport,'/biz':pageBiz,'/wa':pageWA,'/plans':pagePlans};
