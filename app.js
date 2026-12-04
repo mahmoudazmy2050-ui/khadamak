@@ -1,5 +1,5 @@
 /* خدامك واتساب - v1 (demo mode: data stays on this device; real AI + WhatsApp plug in via CONFIG) */
-const CONFIG=Object.assign({SUPABASE_URL:'',SUPABASE_KEY:'',AI_ENDPOINT:'',TRIAL_DAYS:7,TRIAL_MESSAGES:50,PAYMENT_ENABLED:false,WA_NUMBER:''},window.KW_CONFIG||{});
+const CONFIG=Object.assign({SUPABASE_URL:'',SUPABASE_KEY:'',AI_ENDPOINT:'',TRIAL_DAYS:1,TRIAL_MESSAGES:25,PAYMENT_ENABLED:false,WA_NUMBER:''},window.KW_CONFIG||{});
 const sb=(CONFIG.SUPABASE_URL&&window.supabase)?window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_KEY):null;
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -25,7 +25,7 @@ function landing(){A.innerHTML=`
 <h1>موظف تسويق <em>في جيبك</em>، على واتساب</h1>
 <p>قوله إيه اللي عايزه بالمصري، وهو يكتبلك البوست والإعلان والرد على العميل ويظبطلك خطة الأسبوع. ومفيش حاجة تتنشر أو تتبعت غير لما إنت توافق.</p>
 <div class="row"><a class="btn" href="#/signup">ابدأ التجربة المجانية</a><a class="btn alt" href="#how">إزاي بيشتغل؟</a></div>
-<p class="note">${CONFIG.TRIAL_DAYS} أيام تجربة مجانية. من غير كارت ولا دفع.</p></div>
+<p class="note">24 ساعة تجربة مجانية. من غير كارت ولا دفع.</p></div>
 <div class="phone"><div class="top">خدامك 🟢</div><div class="body">
 <div class="m u">عندي محل ورد في إسكندرية، عايز بوست للويك إند</div>
 <div class="m b">حاضر يا فندم. دي مسودة:<br>«ورد طازة لنهاية أسبوعك 🌷 اطلب النهارده وتوصلك لحد الباب في إسكندرية.»<br><b>أنشرها؟ ✅ ✏️ ❌</b></div>
@@ -45,7 +45,7 @@ function landing(){A.innerHTML=`
 <div class="card"><h3>اطلب أول حاجة</h3><p>اضغط «اكتبلي بوست» وخلاص.</p></div></div></section>
 <section class="sec"><h2>الأسعار</h2><p class="sub">جرّب ببلاش الأول. وبعدها الباقة الشهرية بتتفعّل بتحويل إنستاباي.</p>
 <div class="price">
-<div class="card"><h3>تجربة مجانية</h3><div class="big">0 جنيه</div><ul><li>${CONFIG.TRIAL_DAYS} أيام</li><li>${CONFIG.TRIAL_MESSAGES} طلب</li><li>كل المميزات</li></ul><a class="btn" href="#/signup">ابدأ</a></div>
+<div class="card"><h3>تجربة مجانية</h3><div class="big">0 جنيه</div><ul><li>24 ساعة</li><li>${CONFIG.TRIAL_MESSAGES} طلب</li><li>كل المميزات</li></ul><a class="btn" href="#/signup">ابدأ</a></div>
 <div class="card"><h3>الباقة الشهرية</h3><div class="big">350 جنيه / شهر</div><ul><li>استخدام أكتر</li><li>كل القنوات</li><li>دعم مباشر</li></ul><p class="note">الدفع بتحويل إنستاباي، والتفعيل يدوي وغالبًا في نفس اليوم.</p><a class="btn" href="#/signup">ابدأ بالتجربة</a></div></div></section>
 <section class="sec"><h2>أسئلة بتتسأل</h2>
 <details><summary>هل بينشر من غير ما أوافق؟</summary><p>لأ. كل حاجة بتطلع مسودة وإنت اللي توافق أو تعدّل أو تلغي.</p></details>
@@ -56,7 +56,7 @@ function landing(){A.innerHTML=`
 
 /* ---------- Auth ---------- */
 function signup(){A.innerHTML=`<div class="wrap"><nav class="nav"><a class="logo" href="#/"><i>خ</i> خدامك واتساب</a></nav>
-<form class="auth" id="f"><h2>سجّل وجرّب ببلاش</h2><p class="note">${CONFIG.TRIAL_DAYS} أيام مجانًا. من غير كارت.</p>
+<form class="auth" id="f"><h2>سجّل وجرّب ببلاش</h2><p class="note">24 ساعة مجانًا. من غير كارت.</p>
 <label>الاسم</label><input name="name" required>
 <label>الإيميل</label><input name="email" type="email" required>
 <label>كلمة السر (8 حروف على الأقل)</label><input name="password" type="password" minlength="8" required>
@@ -121,10 +121,10 @@ if(CONFIG.AI_ENDPOINT){try{const r=await fetch(CONFIG.AI_ENDPOINT,{method:'POST'
 return {text:GEN[kind](S.biz,u)}}
 
 /* ---------- App shell ---------- */
-function trialInfo(){const left=Math.max(0,Math.ceil((S.user.trialStart+CONFIG.TRIAL_DAYS*864e5-Date.now())/864e5));return{days:left,msgs:Math.max(0,CONFIG.TRIAL_MESSAGES-S.used),over:S.plan==='paid'?false:(left<=0||S.used>=CONFIG.TRIAL_MESSAGES)}}
+function trialInfo(){const left=Math.max(0,Math.ceil((S.user.trialStart+CONFIG.TRIAL_DAYS*864e5-Date.now())/36e5));return{hours:left,msgs:Math.max(0,CONFIG.TRIAL_MESSAGES-S.used),over:S.plan==='paid'?false:(left<=0||S.used>=CONFIG.TRIAL_MESSAGES)}}
 function shell(active,html){const t=trialInfo();const L=[['app','المحادثة'],['tasks','المهام والموافقات'],['library','المكتبة'],['report','التقرير'],['biz','نشاطي'],['wa','واتساب'],['plans','الباقات']];
 A.innerHTML=`<div class="shell"><aside class="side"><a class="logo" href="#/"><i>خ</i> خدامك</a>${L.map(([k,n])=>`<a href="#/${k}" class="${k===active?'on':''}">${n}</a>`).join('')}
-<div class="trial">تجربة مجانية<br><b>${t.days} يوم</b> و <b>${t.msgs} طلب</b> متبقيين</div></aside><main class="main">${html}</main></div>`}
+<div class="trial">تجربة مجانية<br><b>${t.hours} ساعة</b> و <b>${t.msgs} طلب</b> متبقيين</div></aside><main class="main">${html}</main></div>`}
 function guard(){if(!S.user){go('#/signup');return false}if(!S.biz){go('#/onboard');return false}return true}
 
 function pageChat(){if(!guard())return;
@@ -172,7 +172,7 @@ const chCards=()=>{let h=CONFIG.TG_BOT?'':'';const L=(t,msg,url,btn)=>`<div clas
 if(CONFIG.MSG_PAGE)h+=L('ماسنجر','افتح المحادثة وابعت: <b style="direction:ltr;display:inline-block">ربط '+esc(S.linkCode)+'</b>','https://m.me/'+esc(CONFIG.MSG_PAGE),'افتح ماسنجر');
 if(CONFIG.IG_USER)h+=L('إنستجرام','افتح المحادثة وابعت: <b style="direction:ltr;display:inline-block">ربط '+esc(S.linkCode)+'</b>','https://ig.me/m/'+esc(CONFIG.IG_USER),'افتح إنستجرام');return h};
 function pageWA(){if(!guard())return;if(sb&&CONFIG.WA_NUMBER)return shell('wa',`<h1>واتساب</h1><div class="item"><p>${S.linked?'رقمك مربوط ✅. ابعت لخدامك على واتساب نفس الطلبات، وهيرد عليك بمسودة وأزرار موافقة.':'اربط رقمك: ابعت الرسالة دي على رقم خدامك على واتساب:'}</p>${S.linked?'':`<p><b style="font-size:24px;direction:ltr;display:inline-block">ربط ${esc(S.linkCode)}</b></p>`}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(CONFIG.WA_NUMBER)}${S.linked?'':'?text='+encodeURIComponent('ربط '+S.linkCode)}">افتح واتساب</a><p class="note">الرد بيكون في خلال 24 ساعة من آخر رسالة منك (بدون أي تكلفة).</p></div>${tgCard()}${chCards()}`);shell('wa',`<h1>واتساب</h1><div class="item"><p>ربط الرقم الرسمي (WhatsApp Business) بيتفعل في النسخة الجاية: بتبعت لخدامك على واتساب ويرد عليك بنفس المسودات والموافقات.</p><p><span class="tag">قريبًا</span></p><p class="note">لحد ما يتفعل، استخدم المحادثة هنا وانسخ النتيجة.</p></div>`)}
-function pagePlans(){if(!guard())return;const t=trialInfo();const paid=S.plan==='paid';shell('plans',`<h1>الباقات</h1>${paid?'<div class="item"><b>الباقة الشهرية</b> <span class="tag ok">مفعّلة ✅</span><p>حسابك مفعّل. استمتع بخدامك.</p></div>':`<div class="item"><b>تجربة مجانية</b><p>متبقي ${t.days} يوم و ${t.msgs} طلب.</p></div>`}<div class="item"><b>الباقة الشهرية: 350 جنيه في الشهر</b><ol style="line-height:2"><li>حوّل 350 جنيه على إنستاباي لرقم <b style="direction:ltr;display:inline-block">01274316731</b>.</li><li>ابعت صورة التحويل على واتساب لنفس الرقم، ومعاها الإيميل اللي سجلت بيه.</li><li>بنفعّل حسابك.</li></ol><p class="note">التفعيل يدوي، وغالبًا بيتم في نفس اليوم. مفيش أي خصم تلقائي ولا بيانات كارت على الموقع.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/201274316731?text=${encodeURIComponent('عملت تحويل إنستاباي للباقة الشهرية. الإيميل: '+(S.user.email||''))}">ابعت صورة التحويل على واتساب</a></div>`)}
+function pagePlans(){if(!guard())return;const t=trialInfo();const paid=S.plan==='paid';shell('plans',`<h1>الباقات</h1>${paid?'<div class="item"><b>الباقة الشهرية</b> <span class="tag ok">مفعّلة ✅</span><p>حسابك مفعّل. استمتع بخدامك.</p></div>':`<div class="item"><b>تجربة مجانية</b><p>متبقي ${t.hours} ساعة و ${t.msgs} طلب.</p></div>`}<div class="item"><b>الباقة الشهرية: 350 جنيه في الشهر</b><ol style="line-height:2"><li>حوّل 350 جنيه على إنستاباي لرقم <b style="direction:ltr;display:inline-block">01274316731</b>.</li><li>ابعت صورة التحويل على واتساب لنفس الرقم، ومعاها الإيميل اللي سجلت بيه.</li><li>بنفعّل حسابك.</li></ol><p class="note">التفعيل يدوي، وغالبًا بيتم في نفس اليوم. مفيش أي خصم تلقائي ولا بيانات كارت على الموقع.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/201274316731?text=${encodeURIComponent('عملت تحويل إنستاباي للباقة الشهرية. الإيميل: '+(S.user.email||''))}">ابعت صورة التحويل على واتساب</a></div>`)}
 
 const R={'/':landing,'/signup':signup,'/login':login,'/onboard':onboard,'/app':pageChat,'/tasks':pageTasks,'/library':pageLib,'/report':pageReport,'/biz':pageBiz,'/wa':pageWA,'/plans':pagePlans};
 function render(){const r=route();if(r==='how'){return}(R[r]||landing)();window.scrollTo(0,0)}
