@@ -87,3 +87,4 @@ textarea{min-height:90px;resize:vertical}
 .main{padding:14px 14px 90px}
 .chat{height:calc(100vh - 210px)}
 }
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.chs span{background:#fff;border:1px solid #e3d9c4;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
