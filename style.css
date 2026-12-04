@@ -197,3 +197,4 @@ textarea{min-height:90px;resize:vertical}
 .price.l-one .card{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"h u a" "b u a";gap:2px 40px;align-items:center}
 .price.l-one h3{grid-area:h;margin:0}.price.l-one .big{grid-area:b}.price.l-one ul{grid-area:u;margin:0;columns:2;column-gap:28px}.price.l-one .btn{grid-area:a}
 @media(max-width:800px){.price.l-one .card{display:block}.price.l-one ul{columns:1;margin:14px 0}}
+.l-copy h1{text-wrap:balance}.nw{white-space:nowrap}
