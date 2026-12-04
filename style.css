@@ -183,3 +183,17 @@ textarea{min-height:90px;resize:vertical}
 .l-copy h1 em{background:var(--sun);padding:.04em .2em .1em;border-radius:.22em;line-height:1.2;display:inline-block;white-space:nowrap;margin:0 .04em}
 .nav{gap:10px;flex-wrap:nowrap}.nav .row{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;margin:0}
 @media(max-width:800px){.nav{padding:12px 0}.nav .logo{font-size:17px;gap:8px}.nav .logo i{width:32px;height:32px;font-size:17px;border-radius:10px}.nav .btn.sm{padding:8px 12px;font-size:13px;white-space:nowrap}.l-copy h1{line-height:1.55}}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.price.l-one{grid-template-columns:1fr}
+.tier{display:flex;flex-direction:column;position:relative}
+.tier .big{font-size:38px;font-weight:800;line-height:1.2}
+.tier .big small{font-size:16px;font-weight:700;color:var(--ink2)}
+.tier .eq{margin:2px 0 0;color:var(--green2);font-weight:700}
+.tier ul{list-style:none;padding:0;margin:14px 0;flex:1}
+.tier li{margin:6px 0}.tier li:before{content:'✓ ';color:var(--green);font-weight:800}
+.tier .mo{margin:0 0 14px;padding:8px 12px;border-radius:10px;background:var(--sun2);font-size:14px}
+.tier .btn{text-align:center}
+@media(max-width:800px){.tiers{grid-template-columns:1fr}}
+.price.l-one .card{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"h u a" "b u a";gap:2px 40px;align-items:center}
+.price.l-one h3{grid-area:h;margin:0}.price.l-one .big{grid-area:b}.price.l-one ul{grid-area:u;margin:0;columns:2;column-gap:28px}.price.l-one .btn{grid-area:a}
+@media(max-width:800px){.price.l-one .card{display:block}.price.l-one ul{columns:1;margin:14px 0}}
