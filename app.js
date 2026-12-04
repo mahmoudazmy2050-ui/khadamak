@@ -17,44 +17,138 @@ if(p.data){S.user={name:p.data.name,email:session.user.email,phone:p.data.phone,
 S.biz=b.data?{name:b.data.name,kind:b.data.kind,what:b.data.what,who:b.data.who,offer:b.data.offer,wa:b.data.wa,tone:b.data.tone}:null;
 S.items=(it.data||[]).map(x=>({id:x.id,kind:x.kind,text:x.text,status:x.status,at:new Date(x.created_at).getTime()}))}
 /* ---------- Landing ---------- */
-function landing(){A.innerHTML=`
+function payHTML(id,email){const t=encodeURIComponent('عملت تحويل إنستاباي للباقة الشهرية.'+(email?' الإيميل: '+email:''));return `<div class="paybox"><div class="pay-actions"><a class="btn" target="_blank" rel="noopener" href="https://ipn.eg/S/mahmoudazmy2050/instapay/94jp4j">ادفع 350 جنيه على إنستاباي</a><div class="handle"><span>أو حوّل على العنوان:</span><div class="ig"><input readonly dir="ltr" id="${id}" value="mahmoudazmy2050@instapay" onclick="this.select()"><button class="btn alt sm" type="button" onclick="var i=document.getElementById('${id}');i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).catch(function(){document.execCommand('copy')});this.textContent='اتنسخ ✅'">انسخ</button></div></div><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/201274316731?text=${t}">ابعت صورة التحويل على واتساب</a></div><div class="qrcol"><img class="qr" src="${QR_URI}" width="486" height="510" alt="QR إنستاباي لتحويل 350 جنيه إلى mahmoudazmy2050@instapay"><p class="note">أو افتح تطبيق إنستاباي وامسح الكود.</p></div></div>`}
+function landing(){A.innerHTML=`<div class="lp">
 <div class="wrap">
 <nav class="nav"><a class="logo" href="#/"><i>خ</i> خدامك واتساب</a>
 <div class="row"><a class="btn alt sm" href="#/login">دخول</a><a class="btn sm" href="#/signup">جرّبه ببلاش</a></div></nav>
-<section class="hero"><div>
+
+<section class="l-hero">
+<div class="l-copy">
 <span class="badge">للمشاريع الصغيرة في مصر</span>
 <h1>موظف تسويق <em>في جيبك</em>، على كل قنواتك</h1>
-<p>نفس المساعد بيرد عليك على واتساب وماسنجر وإنستجرام. قوله إيه اللي عايزه بالمصري، وهو يكتبلك البوست والإعلان والرد على العميل ويظبطلك خطة الأسبوع. ومفيش حاجة تتنشر أو تتبعت غير لما إنت توافق.</p>
-<div class="row"><a class="btn" href="#/signup">ابدأ التجربة المجانية</a><a class="btn alt" href="#how">إزاي بيشتغل؟</a></div>
-<div class="chs"><span>🟢 واتساب</span><span>🔵 ماسنجر</span><span>🟣 إنستجرام</span></div><p class="note">24 ساعة تجربة مجانية. من غير كارت ولا دفع.</p></div>
-<div class="phone"><div class="top">خدامك 🟢</div><div class="body">
-<div class="m u">عندي محل ورد في إسكندرية، عايز بوست للويك إند</div>
-<div class="m b">حاضر يا فندم. دي مسودة:<br>«ورد طازة لنهاية أسبوعك 🌷 اطلب النهارده وتوصلك لحد الباب في إسكندرية.»<br><b>أنشرها؟ ✅ ✏️ ❌</b></div>
-<div class="m u">عدّل: ضيف إن التوصيل ببلاش فوق 300 جنيه</div></div></div></section>
-<section class="sec"><h2>بيعمل إيه خدامك؟</h2><p class="sub">كل ده من محادثة واحدة، على واتساب أو ماسنجر أو إنستجرام.</p>
-<div class="grid">
-<div class="card"><div class="ic">✍️</div><h3>يكتبلك المحتوى</h3><p>بوستات وكابشنز وإعلانات وعروض بأسلوب نشاطك وبالمصري.</p></div>
-<div class="card"><div class="ic">💬</div><h3>يرد على العملاء</h3><p>ابعت رسالة العميل على أي قناة ويطلعلك رد مهذب ومقنع. إنت تراجع وتبعت.</p></div>
-<div class="card"><div class="ic">📅</div><h3>يخطط أسبوعك</h3><p>خطة أسبوع كاملة: إيه تنشر وإمتى، مناسبة لنشاطك.</p></div>
-<div class="card"><div class="ic">📊</div><h3>تقرير أسبوعي</h3><p>ملخص بسيط بإللي اتعمل وإيه اللي تعمله الأسبوع الجاي.</p></div>
-<div class="card"><div class="ic">🧠</div><h3>يفتكر نشاطك</h3><p>اكتب عن نشاطك مرة واحدة، وكل حاجة بعدها تشبهك.</p></div>
-<div class="card"><div class="ic">🔒</div><h3>إنت صاحب القرار</h3><p>كل مسودة بتستنى موافقتك: ✅ موافق، ✏️ عدّل، ❌ لغي.</p></div></div></section>
-<section class="sec" id="how"><h2>ابدأ في 3 خطوات</h2><p class="sub">أقل من خمس دقايق.</p>
-<div class="grid steps">
-<div class="card"><h3>سجّل</h3><p>بإيميلك ورقمك. من غير كارت.</p></div>
-<div class="card"><h3>عرّفه بنشاطك</h3><p>اسم المحل، بتبيع إيه، لمين، وإيه عروضك.</p></div>
-<div class="card"><h3>اطلب أول حاجة</h3><p>اضغط «اكتبلي بوست» وخلاص.</p></div></div></section>
-<section class="sec"><h2>الأسعار</h2><p class="sub">جرّب ببلاش الأول. وبعدها الباقة الشهرية بتتفعّل بتحويل إنستاباي.</p>
+<p>نفس المساعد بيرد عليك على واتساب وماسنجر وإنستجرام. قوله عايز إيه بالمصري، يجهزلك البوست والإعلان والرد على العميل، وإنت بس تدوس «موافق».</p>
+<div class="row"><a class="btn" href="#/signup">ابدأ التجربة المجانية</a><button class="btn alt" type="button" onclick="document.getElementById('l-how').scrollIntoView({behavior:'smooth'})">إزاي بيشتغل؟</button></div>
+<div class="l-chs">
+<span><svg viewBox="-20 -20 40 40" width="22" height="22"><circle r="19" fill="#25d366"/><path d="M-9 10 L-7 4 A9 9 0 1 1 -2 9 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>واتساب</span>
+<span><svg viewBox="-20 -20 40 40" width="22" height="22"><circle r="19" fill="#0a7cff"/><path d="M0 -10 C-6 -10 -10.5 -6 -10.5 0 C-10.5 3.5 -9 6.5 -6 8.3 L-6 11.5 L-2.5 9.6 C-1.7 9.8 -.9 10 0 10 C6 10 10.5 6 10.5 0 C10.5 -6 6 -10 0 -10Z" fill="#fff"/><path d="M-6 2.5 L-1.5 -2.5 L1 0 L6 -4 L1.5 2.5 L-1 0 Z" fill="#0a7cff"/></svg>ماسنجر</span>
+<span><svg viewBox="-20 -20 40 40" width="22" height="22"><defs><linearGradient id="ig1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".4" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><circle r="19" fill="url(#ig1)"/><rect x="-9" y="-9" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2.2"/><circle r="4.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="5.6" cy="-5.6" r="1.3" fill="#fff"/></svg>إنستجرام</span>
+</div>
+<p class="note">24 ساعة تجربة مجانية. من غير كارت ولا دفع.</p>
+</div>
+<div class="l-visual">
+<div class="l-blob"></div>
+<div class="l-phone l-float"><div class="l-ptop"><b>خدامك</b><small>بيكتب...</small></div>
+<div class="l-body">
+<div class="l-m u">عندي محل ورد في إسكندرية، عايز بوست للويك إند</div>
+<div class="l-m b">حاضر يا فندم. دي مسودة:<br>«ورد طازة لنهاية أسبوعك. اطلب النهارده وتوصلك لحد الباب في إسكندرية.»</div>
+<div class="l-btns"><span class="ok">✅ موافق</span><span>🔁 نسخة تانية</span><span class="no">❌ لغي</span></div>
+</div></div>
+<div class="l-chip c1 l-bob"><svg viewBox="-20 -20 40 40" width="26" height="26"><circle r="19" fill="#25d366"/><path d="M-9 10 L-7 4 A9 9 0 1 1 -2 9 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+<div class="l-chip c2 l-bob d2"><svg viewBox="-20 -20 40 40" width="26" height="26"><circle r="19" fill="#0a7cff"/><path d="M0 -10 C-6 -10 -10.5 -6 -10.5 0 C-10.5 3.5 -9 6.5 -6 8.3 L-6 11.5 L-2.5 9.6 C-1.7 9.8 -.9 10 0 10 C6 10 10.5 6 10.5 0 C10.5 -6 6 -10 0 -10Z" fill="#fff"/><path d="M-6 2.5 L-1.5 -2.5 L1 0 L6 -4 L1.5 2.5 L-1 0 Z" fill="#0a7cff"/></svg></div>
+<div class="l-chip c3 l-bob d3"><svg viewBox="-20 -20 40 40" width="26" height="26"><circle r="19" fill="url(#ig1)"/><rect x="-9" y="-9" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2.2"/><circle r="4.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="5.6" cy="-5.6" r="1.3" fill="#fff"/></svg></div>
+</div>
+</section>
+</div>
+
+<section class="l-band rv"><div class="wrap">
+<h2>مساعد واحد. تلات قنوات.</h2>
+<p class="l-sub">عملاءك بيكلموك في أي مكان، وخدامك بيمسك الخيط من نفس المكان.</p>
+<div class="l-hubwrap">
+<svg class="l-hub" viewBox="0 0 400 450" role="img" aria-label="واتساب وماسنجر وإنستجرام بيدخلوا على خدامك، ومنه بيطلع بوست ورد وخطة وتقرير">
+<defs><linearGradient id="ig2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".4" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs>
+<g fill="none" stroke="#14213d" stroke-opacity=".18" stroke-width="3">
+<path id="p1" d="M70 86 C70 170 200 150 200 208"/><path id="p2" d="M200 86 L200 208"/><path id="p3" d="M330 86 C330 170 200 150 200 208"/>
+<path id="q1" d="M200 336 C200 356 56 350 56 384"/><path id="q2" d="M200 336 C200 356 152 352 152 384"/><path id="q3" d="M200 336 C200 356 248 352 248 384"/><path id="q4" d="M200 336 C200 356 344 350 344 384"/></g>
+<g fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 10" class="l-flow">
+<use href="#p1" stroke="#25d366"/><use href="#p2" stroke="#0a7cff"/><use href="#p3" stroke="#d62976"/>
+<use href="#q1" stroke="#f4a62a"/><use href="#q2" stroke="#f4a62a"/><use href="#q3" stroke="#f4a62a"/><use href="#q4" stroke="#f4a62a"/></g>
+<circle r="5" fill="#25d366"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+<circle r="5" fill="#0a7cff"><animateMotion dur="2.2s" repeatCount="indefinite" begin=".5s"><mpath href="#p2"/></animateMotion></circle>
+<circle r="5" fill="#d62976"><animateMotion dur="2.8s" repeatCount="indefinite" begin="1s"><mpath href="#p3"/></animateMotion></circle>
+<g fill="#f4a62a" stroke="#14213d" stroke-width="1.5"><circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#q1"/></animateMotion></circle><circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin=".4s"><mpath href="#q2"/></animateMotion></circle><circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin=".8s"><mpath href="#q3"/></animateMotion></circle><circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#q4"/></animateMotion></circle></g>
+<g transform="translate(70 52)"><circle r="34" fill="#25d366" stroke="#14213d" stroke-width="3"/><path d="M-14 15 L-11 6 A15 15 0 1 1 -3 14 Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M-5 -6 q-2 2 0 6 q4 6 8 6 q2-1 2-3 l-3-2 -2 2 q-3-1 -5-5 l2-2 -2-3z" fill="#fff"/><text y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#14213d">واتساب</text></g>
+<g transform="translate(200 52)"><circle r="34" fill="#0a7cff" stroke="#14213d" stroke-width="3"/><path d="M0 -17 C-10 -17 -18 -10 -18 0 C-18 6 -15 11 -10 14 L-10 19 L-4 16 C-3 16 -1 17 0 17 C10 17 18 10 18 0 C18 -10 10 -17 0 -17Z" fill="#fff"/><path d="M-10 5 L-3 -3 L1 1 L9 -6 L2 3 L-2 -1 Z" fill="#0a7cff"/><text y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#14213d">ماسنجر</text></g>
+<g transform="translate(330 52)"><circle r="34" fill="url(#ig2)" stroke="#14213d" stroke-width="3"/><rect x="-15" y="-15" width="30" height="30" rx="9" fill="none" stroke="#fff" stroke-width="3.2"/><circle r="7" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="9" cy="-9" r="2.2" fill="#fff"/><text y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#14213d">إنستجرام</text></g>
+<g transform="translate(200 272)"><circle class="l-pulse" r="66" fill="#128c5a" fill-opacity=".18"/><circle r="64" fill="#128c5a" stroke="#14213d" stroke-width="4"/><circle r="52" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 7"/><text y="14" text-anchor="middle" font-size="52" font-weight="800" fill="#fff">خ</text><text y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#14213d">خدامك</text></g>
+<g font-size="13" font-weight="700" fill="#14213d" text-anchor="middle">
+<g transform="translate(12 384)"><rect width="88" height="40" rx="12" fill="#fff" stroke="#14213d" stroke-width="2.5"/><text x="44" y="26">بوست</text></g>
+<g transform="translate(108 384)"><rect width="88" height="40" rx="12" fill="#fde7b8" stroke="#14213d" stroke-width="2.5"/><text x="44" y="26">رد للعميل</text></g>
+<g transform="translate(204 384)"><rect width="88" height="40" rx="12" fill="#fff" stroke="#14213d" stroke-width="2.5"/><text x="44" y="26">خطة أسبوع</text></g>
+<g transform="translate(300 384)"><rect width="88" height="40" rx="12" fill="#fde7b8" stroke="#14213d" stroke-width="2.5"/><text x="44" y="26">تقرير</text></g></g>
+</svg></div>
+</div></section>
+
+<div class="wrap">
+<section class="sec rv" id="l-how"><h2>إزاي بيشتغل؟</h2><p class="l-sub">أربع خطوات، وإنت اللي ماسك القرار.</p>
+<div class="l-steps">
+<div class="l-step"><div class="n">1</div>
+<svg viewBox="0 0 140 100" class="il"><rect x="44" y="6" width="52" height="88" rx="10" fill="#fff" stroke="#14213d" stroke-width="3"/><rect x="52" y="20" width="36" height="14" rx="6" fill="#d7f5df" stroke="#14213d" stroke-width="2"/><rect x="52" y="40" width="26" height="12" rx="6" fill="#d7f5df" stroke="#14213d" stroke-width="2"/><rect x="50" y="76" width="40" height="10" rx="5" fill="#fff" stroke="#14213d" stroke-width="2"/><circle cx="116" cy="30" r="14" fill="#f4a62a" stroke="#14213d" stroke-width="3"/><rect x="112" y="21" width="8" height="14" rx="4" fill="#fff" stroke="#14213d" stroke-width="2"/><path d="M108 38 q8 9 16 0" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round"/></svg>
+<h3>قوله عايز إيه</h3><p>اكتب أو ابعت فويس بالمصري: «عايز بوست عن عرض الويك إند».</p></div>
+<div class="l-step"><div class="n">2</div>
+<svg viewBox="0 0 140 100" class="il"><rect x="32" y="10" width="76" height="82" rx="10" fill="#fff" stroke="#14213d" stroke-width="3"/><rect x="44" y="26" width="52" height="6" rx="3" fill="#14213d"/><rect x="44" y="40" width="40" height="6" rx="3" fill="#cfd6e6"/><rect x="44" y="54" width="48" height="6" rx="3" fill="#cfd6e6"/><rect x="44" y="68" width="30" height="6" rx="3" fill="#cfd6e6"/><g class="l-twinkle"><path d="M114 14 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#f4a62a" stroke="#14213d" stroke-width="2.4" stroke-linejoin="round"/></g><path d="M20 70 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#128c5a"/></svg>
+<h3>بيجهزلك مسودة</h3><p>خدامك بيكتب بأسلوب نشاطك، بالمصري، وبعروضك إنت.</p></div>
+<div class="l-step"><div class="n">3</div>
+<svg viewBox="0 0 140 100" class="il"><rect x="22" y="8" width="96" height="24" rx="10" fill="#128c5a" stroke="#14213d" stroke-width="3"/><path d="M40 20 l6 6 12 -13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="66" y="16" width="38" height="8" rx="4" fill="#fff"/><rect x="22" y="38" width="96" height="22" rx="10" fill="#fff" stroke="#14213d" stroke-width="3"/><rect x="56" y="46" width="48" height="7" rx="3.5" fill="#cfd6e6"/><rect x="22" y="66" width="96" height="22" rx="10" fill="#fff" stroke="#14213d" stroke-width="3"/><rect x="62" y="74" width="42" height="7" rx="3.5" fill="#cfd6e6"/><g class="l-tap"><circle cx="30" cy="30" r="9" fill="none" stroke="#f4a62a" stroke-width="3"/><circle cx="30" cy="30" r="4" fill="#f4a62a"/></g></svg>
+<h3>توافق بزرار</h3><p>✅ موافق، 🔁 نسخة تانية، أو ❌ لغي. مفيش حاجة بتتنشر من غير موافقتك.</p></div>
+<div class="l-step"><div class="n">4</div>
+<svg viewBox="0 0 140 100" class="il"><circle cx="70" cy="46" r="34" fill="#d7f5df" stroke="#14213d" stroke-width="3"/><path d="M52 47 l13 13 24 -26" fill="none" stroke="#128c5a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="104" y="64" width="26" height="30" rx="6" fill="#fff" stroke="#14213d" stroke-width="3"/><rect x="110" y="74" width="14" height="4" rx="2" fill="#14213d"/><rect x="110" y="82" width="10" height="4" rx="2" fill="#cfd6e6"/></svg>
+<h3>جاهز تستخدمه</h3><p>انسخه وانشره على صفحتك، أو ابعته للعميل. وفّرت وقتك.</p></div>
+</div></section>
+
+<section class="sec rv"><h2>كل اللي محتاجه في مكان واحد</h2><p class="l-sub">ست حاجات بتشيل عنك هم التسويق.</p>
+<div class="grid l-feat">
+<div class="card"><svg viewBox="0 0 56 56" class="fi"><rect width="56" height="56" rx="16" fill="#fde7b8"/><path d="M16 40 l3-10 17-17 7 7 -17 17z" fill="#fff" stroke="#14213d" stroke-width="2.6" stroke-linejoin="round"/><path d="M33 16 l7 7" stroke="#14213d" stroke-width="2.6"/><path d="M16 40 l3-10 7 7z" fill="#f4a62a" stroke="#14213d" stroke-width="2.6" stroke-linejoin="round"/></svg><h3>يكتبلك المحتوى</h3><p>بوستات وكابشنز وإعلانات وعروض بأسلوب نشاطك وبالمصري.</p></div>
+<div class="card"><svg viewBox="0 0 56 56" class="fi"><rect width="56" height="56" rx="16" fill="#d7f5df"/><path d="M12 14 h24 a4 4 0 0 1 4 4 v12 a4 4 0 0 1 -4 4 h-12 l-8 7 v-7 h-4 a4 4 0 0 1 -4-4 v-12 a4 4 0 0 1 4-4z" fill="#fff" stroke="#14213d" stroke-width="2.6" stroke-linejoin="round"/><path d="M44 24 h2 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-3 v6 l-7-6 h-9" fill="none" stroke="#14213d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="18" cy="24" r="2" fill="#14213d"/><circle cx="26" cy="24" r="2" fill="#14213d"/><circle cx="34" cy="24" r="2" fill="#14213d"/></svg><h3>يرد على العملاء</h3><p>ابعت رسالة العميل على أي قناة ويطلعلك رد مهذب ومقنع. إنت تراجع وتبعت.</p></div>
+<div class="card"><svg viewBox="0 0 56 56" class="fi"><rect width="56" height="56" rx="16" fill="#fde7b8"/><rect x="11" y="15" width="34" height="30" rx="6" fill="#fff" stroke="#14213d" stroke-width="2.6"/><path d="M11 25 h34" stroke="#14213d" stroke-width="2.6"/><path d="M19 11 v8 M37 11 v8" stroke="#14213d" stroke-width="2.6" stroke-linecap="round"/><rect x="17" y="30" width="7" height="6" rx="2" fill="#128c5a"/><rect x="28" y="30" width="7" height="6" rx="2" fill="#f4a62a"/></svg><h3>يخطط أسبوعك</h3><p>خطة أسبوع كاملة: إيه تنشر وإمتى، مناسبة لنشاطك.</p></div>
+<div class="card"><svg viewBox="0 0 56 56" class="fi"><rect width="56" height="56" rx="16" fill="#d7f5df"/><rect x="11" y="30" width="8" height="14" rx="2" fill="#fff" stroke="#14213d" stroke-width="2.6"/><rect x="24" y="22" width="8" height="22" rx="2" fill="#f4a62a" stroke="#14213d" stroke-width="2.6"/><rect x="37" y="13" width="8" height="31" rx="2" fill="#128c5a" stroke="#14213d" stroke-width="2.6"/></svg><h3>تقرير أسبوعي</h3><p>ملخص بسيط بإللي اتعمل وإيه اللي تعمله الأسبوع الجاي.</p></div>
+<div class="card"><svg viewBox="0 0 56 56" class="fi"><rect width="56" height="56" rx="16" fill="#fde7b8"/><path d="M28 10 a13 13 0 0 0 -7 24 v5 a3 3 0 0 0 3 3 h8 a3 3 0 0 0 3-3 v-5 a13 13 0 0 0 -7-24z" fill="#fff" stroke="#14213d" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 46 h8" stroke="#14213d" stroke-width="2.6" stroke-linecap="round"/><path d="M24 30 l4-6 4 6" fill="none" stroke="#f4a62a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>يفتكر نشاطك</h3><p>اكتب عن نشاطك مرة واحدة، وكل حاجة بعدها تشبهك.</p></div>
+<div class="card"><svg viewBox="0 0 56 56" class="fi"><rect width="56" height="56" rx="16" fill="#d7f5df"/><path d="M28 10 l15 5 v12 c0 10 -7 16 -15 19 c-8-3 -15-9 -15-19 v-12z" fill="#fff" stroke="#14213d" stroke-width="2.6" stroke-linejoin="round"/><path d="M21 28 l5 5 9-10" fill="none" stroke="#128c5a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>إنت صاحب القرار</h3><p>كل مسودة بتستنى موافقتك. مفيش نشر ولا إرسال تلقائي أبدًا.</p></div>
+</div></section>
+
+<section class="sec rv"><h2>قبل وبعد</h2><p class="l-sub">صاحب محل لوحده، وصاحب محل معاه خدامك.</p>
+<div class="l-ba">
+<div class="l-b"><svg viewBox="0 0 80 80" class="face"><circle cx="40" cy="40" r="34" fill="#fff" stroke="#14213d" stroke-width="3"/><circle cx="29" cy="34" r="3.4" fill="#14213d"/><circle cx="51" cy="34" r="3.4" fill="#14213d"/><path d="M28 56 q12-10 24 0" fill="none" stroke="#14213d" stroke-width="3.4" stroke-linecap="round"/><path d="M22 24 l12 4 M58 24 l-12 4" stroke="#14213d" stroke-width="3" stroke-linecap="round"/><path d="M64 16 q4 8 0 12 q-4-4 0-12z" fill="#7fb7ff" stroke="#14213d" stroke-width="1.6"/></svg>
+<h3>لوحدك</h3><ul><li>بتقعد قدام الشاشة مش عارف تكتب إيه.</li><li>الرد على العملاء بيتأخر بالساعات.</li><li>البوستات بتتنشر لما تفتكر.</li><li>مفيش خطة، كل يوم وله يومه.</li></ul></div>
+<div class="l-arrow"><svg viewBox="0 0 60 60" width="46" height="46"><circle cx="30" cy="30" r="27" fill="#f4a62a" stroke="#14213d" stroke-width="3"/><path d="M36 17 l-14 13 14 13" fill="none" stroke="#14213d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="l-arr"/></svg></div>
+<div class="l-a"><svg viewBox="0 0 80 80" class="face"><circle cx="40" cy="40" r="34" fill="#fde7b8" stroke="#14213d" stroke-width="3"/><circle cx="29" cy="34" r="3.4" fill="#14213d"/><circle cx="51" cy="34" r="3.4" fill="#14213d"/><path d="M26 47 q14 16 28 0z" fill="#fff" stroke="#14213d" stroke-width="3" stroke-linejoin="round"/><path d="M60 12 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2z" fill="#128c5a"/></svg>
+<h3>مع خدامك</h3><ul><li>بتقول اللي عايزه وبتاخد مسودة جاهزة.</li><li>ردود مهذبة جاهزة للمراجعة على كل قناة.</li><li>خطة أسبوع واضحة ومحتوى منتظم.</li><li>إنت بس بتوافق، والباقي علينا.</li></ul></div>
+</div></section>
+
+<section class="sec rv"><h2>شوف المحادثة بنفسك</h2><p class="l-sub">نفس الزراير على واتساب وماسنجر وإنستجرام.</p>
+<div class="l-shots">
+<div class="l-shot"><div class="l-frame"><div class="l-ptop wa"><b>واتساب</b><small>خدامك</small></div><div class="l-body">
+<div class="l-m u">اكتبلي بوست عن عرض الويك إند</div>
+<div class="l-m b l-typing"><span></span><span></span><span></span></div></div></div><p class="cap"><b>1. تطلب</b> بالمصري، كتابة أو فويس.</p></div>
+<div class="l-shot"><div class="l-frame"><div class="l-ptop ms"><b>ماسنجر</b><small>خدامك</small></div><div class="l-body">
+<div class="l-m b">دي مسودة البوست:<br>«عرض الويك إند: بوكيه ورد بـ250 جنيه والتوصيل ببلاش فوق 300 🌷»</div>
+<div class="l-btns col"><span class="ok">✅ موافق</span><span>🔁 نسخة تانية</span><span class="no">❌ لغي</span></div></div></div><p class="cap"><b>2. بتراجع</b> وتختار بزرار.</p></div>
+<div class="l-shot"><div class="l-frame"><div class="l-ptop ig"><b>إنستجرام</b><small>خدامك</small></div><div class="l-body">
+<div class="l-m u">✅ موافق</div>
+<div class="l-m b">تمام. المسودة جاهزة، انسخها وانشرها. تحب أعمللك خطة الأسبوع كمان؟</div></div></div><p class="cap"><b>3. جاهز.</b> وتكمل من غير ما تفتح تطبيق تاني.</p></div>
+</div></section>
+
+<section class="sec rv" id="l-price"><h2>الأسعار</h2><p class="l-sub">جرّب ببلاش الأول. وبعدها الباقة الشهرية بتتفعّل بتحويل إنستاباي.</p>
 <div class="price">
 <div class="card"><h3>تجربة مجانية</h3><div class="big">0 جنيه</div><ul><li>24 ساعة</li><li>${CONFIG.TRIAL_MESSAGES} طلب</li><li>كل المميزات</li></ul><a class="btn" href="#/signup">ابدأ</a></div>
-<div class="card"><h3>الباقة الشهرية</h3><div class="big">350 جنيه / شهر</div><ul><li>استخدام أكتر</li><li>واتساب وماسنجر وإنستجرام</li><li>دعم مباشر</li></ul><p class="note">الدفع بتحويل إنستاباي، والتفعيل يدوي وغالبًا في نفس اليوم.</p><a class="btn" href="#/signup">ابدأ بالتجربة</a></div></div></section>
-<section class="sec"><h2>أسئلة بتتسأل</h2>
-<details><summary>هل بينشر من غير ما أوافق؟</summary><p>لأ. كل حاجة بتطلع مسودة وإنت اللي توافق أو تعدّل أو تلغي.</p></details>
-<details><summary>هل بيشتغل بالمصري؟</summary><p>أيوه، بالمصري وبالعربي الفصيح وبالإنجليزي لو عايز.</p></details>
+<div class="card l-hot"><span class="l-tagpop">الأكثر طلبًا</span><h3>الباقة الشهرية</h3><div class="big">350 جنيه / شهر</div><ul><li>استخدام أكتر</li><li>واتساب وماسنجر وإنستجرام</li><li>دعم مباشر</li></ul><a class="btn" href="#/signup">ابدأ بالتجربة</a></div></div>
+<div class="item l-pay"><h3>إزاي تدفع؟</h3>
+<ol style="line-height:2"><li>حوّل 350 جنيه على إنستاباي: اضغط الزرار، أو امسح الـQR، أو حوّل على العنوان.</li><li>ابعت صورة التحويل على واتساب، ومعاها الإيميل اللي سجلت بيه.</li><li>بنفعّل حسابك يدويًا، وغالبًا في نفس اليوم.</li></ol>
+${payHTML('ipb','')}</div>
+</section>
+
+<section class="sec rv"><h2>أسئلة بتتسأل</h2>
+<details><summary>هل بينشر من غير ما أوافق؟</summary><p>لأ. كل حاجة بتطلع مسودة وإنت اللي توافق أو تعمل نسخة تانية أو تلغي.</p></details>
 <details><summary>هل بيشتغل على أكتر من قناة؟</summary><p>أيوه. نفس المساعد بيرد على واتساب وماسنجر وإنستجرام، وبنفس حدود التجربة والباقة. اربط القنوات من صفحة «القنوات».</p></details>
+<details><summary>هل بيشتغل بالمصري؟</summary><p>أيوه، بالمصري وبالعربي الفصيح وبالإنجليزي لو عايز.</p></details>
 <details><summary>هل بينشر على صفحتي لوحده؟</summary><p>في النسخة دي لأ. بيجهزلك المحتوى وإنت تنسخه وتنشره. النشر المباشر ممكن يتضاف بعدين.</p></details>
 <details><summary>بياناتي فين؟</summary><p>في النسخة التجريبية بتفضل على جهازك إنت. مبنبعتهاش لأي حد.</p></details></section>
-<footer>© 2026 خدامك واتساب. مشروع من نقش للحلول المتكاملة.</footer></div>`}
+
+<section class="l-cta rv"><h2>ابدأ النهارده، ببلاش</h2><p>24 ساعة تجربة. من غير كارت.</p><a class="btn sun" href="#/signup">جرّب خدامك</a></section>
+<footer>© 2026 خدامك واتساب. مشروع من نقش للحلول المتكاملة.</footer>
+</div></div>
+`;
+setTimeout(()=>{const els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){return}const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});els.forEach(e=>{e.classList.add('pre');io.observe(e)})},0)}
 
 /* ---------- Auth ---------- */
 function signup(){A.innerHTML=`<div class="wrap"><nav class="nav"><a class="logo" href="#/"><i>خ</i> خدامك واتساب</a></nav>
@@ -174,8 +268,7 @@ const chCards=()=>{let h=CONFIG.TG_BOT?'':'';const L=(t,msg,url,btn)=>`<div clas
 if(CONFIG.MSG_PAGE)h+=L('ماسنجر','افتح المحادثة وابعت: <b style="direction:ltr;display:inline-block">ربط '+esc(S.linkCode)+'</b>','https://m.me/'+esc(CONFIG.MSG_PAGE),'افتح ماسنجر');
 if(CONFIG.IG_USER)h+=L('إنستجرام','افتح المحادثة وابعت: <b style="direction:ltr;display:inline-block">ربط '+esc(S.linkCode)+'</b>','https://ig.me/m/'+esc(CONFIG.IG_USER),'افتح إنستجرام');return h};
 function pageWA(){if(!guard())return;if(sb&&CONFIG.WA_NUMBER)return shell('wa',`<h1>القنوات</h1><p class="note">نفس المساعد على واتساب وماسنجر وإنستجرام. اربط اللي يناسبك.</p><div class="item"><b>واتساب</b><p>${S.linked?'رقمك مربوط ✅. ابعت لخدامك على واتساب نفس الطلبات، وهيرد عليك بمسودة وأزرار موافقة.':'اربط رقمك: ابعت الرسالة دي على رقم خدامك على واتساب:'}</p>${S.linked?'':`<p><b style="font-size:24px;direction:ltr;display:inline-block">ربط ${esc(S.linkCode)}</b></p>`}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(CONFIG.WA_NUMBER)}${S.linked?'':'?text='+encodeURIComponent('ربط '+S.linkCode)}">افتح واتساب</a><p class="note">الرد بيكون في خلال 24 ساعة من آخر رسالة منك (بدون أي تكلفة).</p></div>${tgCard()}${chCards()}`);shell('wa',`<h1>واتساب</h1><div class="item"><p>ربط الرقم الرسمي (WhatsApp Business) بيتفعل في النسخة الجاية: بتبعت لخدامك على واتساب ويرد عليك بنفس المسودات والموافقات.</p><p><span class="tag">قريبًا</span></p><p class="note">لحد ما يتفعل، استخدم المحادثة هنا وانسخ النتيجة.</p></div>`)}
-function pagePlans(){if(!guard())return;const t=trialInfo();const paid=S.plan==='paid';shell('plans',`<h1>الباقات</h1>${paid?'<div class="item"><b>الباقة الشهرية</b> <span class="tag ok">مفعّلة ✅</span><p>حسابك مفعّل. استمتع بخدامك.</p></div>':`<div class="item"><b>تجربة مجانية</b><p>متبقي ${t.hours} ساعة و ${t.msgs} طلب.</p></div>`}<div class="item"><b>الباقة الشهرية: 350 جنيه في الشهر</b><ol style="line-height:2"><li>حوّل 350 جنيه على إنستاباي. اضغط الزرار، أو امسح الـQR، أو حوّل على العنوان أو الرقم <b style="direction:ltr;display:inline-block">01274316731</b>.</li><li>ابعت صورة التحويل على واتساب لنفس الرقم، ومعاها الإيميل اللي سجلت بيه.</li><li>بنفعّل حسابك.</li></ol><div class="pay"><a class="btn" target="_blank" rel="noopener" href="https://ipn.eg/S/mahmoudazmy2050/instapay/94jp4j">ادفع 350 جنيه على إنستاباي</a><div class="handle"><span>أو حوّل على العنوان:</span><input readonly dir="ltr" id="ipa" value="mahmoudazmy2050@instapay" onclick="this.select()"><button class="btn alt sm" type="button" onclick="var i=document.getElementById('ipa');i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).catch(function(){document.execCommand('copy')});this.textContent='اتنسخ ✅'">انسخ</button></div><img class="qr" src="${QR_URI}" width="486" height="510" alt="QR إنستاباي لتحويل 350 جنيه إلى mahmoudazmy2050@instapay"><p class="note">افتح تطبيق إنستاباي وامسح الكود.</p></div><p class="note">التفعيل يدوي، وغالبًا بيتم في نفس اليوم. مفيش أي خصم تلقائي ولا بيانات كارت على الموقع.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/201274316731?text=${encodeURIComponent('عملت تحويل إنستاباي للباقة الشهرية. الإيميل: '+(S.user.email||''))}">ابعت صورة التحويل على واتساب</a></div>`)}
-
+function pagePlans(){if(!guard())return;const t=trialInfo();const paid=S.plan==='paid';shell('plans',`<h1>الباقات</h1><p class="note" style="margin:0 0 16px">التفعيل يدوي بعد التحويل، وغالبًا بيتم في نفس اليوم. مفيش خصم تلقائي ولا بيانات كارت على الموقع.</p><div class="plans"><div class="item">${paid?'<b>الباقة الشهرية</b> <span class="tag ok">مفعّلة ✅</span><p>حسابك مفعّل. استمتع بخدامك.</p>':`<b>تجربة مجانية</b><p>متبقي ${t.hours} ساعة و ${t.msgs} طلب.</p>`}</div><div class="item"><b>الباقة الشهرية: 350 جنيه في الشهر</b><ol class="stp"><li>حوّل 350 جنيه على إنستاباي (الزرار أو الـQR أو العنوان)، أو على الرقم <b style="direction:ltr;display:inline-block">01274316731</b>.</li><li>ابعت صورة التحويل على واتساب لنفس الرقم، ومعاها الإيميل اللي سجلت بيه.</li><li>بنفعّل حسابك.</li></ol></div><div class="item span2"><b>ادفع دلوقتي</b>${payHTML('ipa',S.user.email||'')}</div></div>`)}
 const R={'/':landing,'/signup':signup,'/login':login,'/onboard':onboard,'/app':pageChat,'/tasks':pageTasks,'/library':pageLib,'/report':pageReport,'/biz':pageBiz,'/wa':pageWA,'/plans':pagePlans};
 function render(){const r=route();if(r==='how'){return}(R[r]||landing)();window.scrollTo(0,0)}
 addEventListener('hashchange',render);(async()=>{await loadAll();render()})();
