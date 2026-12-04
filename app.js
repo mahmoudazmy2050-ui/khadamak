@@ -26,7 +26,7 @@ function landing(){A.innerHTML=`<div class="lp">
 <section class="l-hero">
 <div class="l-copy">
 <span class="badge">للمشاريع الصغيرة في مصر</span>
-<h1>موظف تسويق <span class="nw"><em>في جيبك</em>،</span> <span class="nw">على واتساب</span></h1>
+<h1>موظف تسويق <span class="nw"><em>في جيبك</em></span> <span class="nw">على واتساب</span></h1>
 <p>خدامك بيشتغل على واتساب، وماسنجر وإنستجرام جايين قريبًا. قوله عايز إيه بالمصري، يجهزلك البوست والإعلان والرد على العميل، وإنت بس تدوس «موافق».</p>
 <div class="row"><a class="btn" href="#/signup">ابدأ التجربة المجانية</a><button class="btn alt" type="button" onclick="document.getElementById('l-how').scrollIntoView({behavior:'smooth'})">إزاي بيشتغل؟</button></div>
 <div class="l-chs">
