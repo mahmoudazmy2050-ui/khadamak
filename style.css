@@ -6,7 +6,7 @@ button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
 .logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
-.logo i{width:38px;height:38px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#fff;font-style:normal;font-size:20px;box-shadow:4px 4px 0 var(--sun)}
+.logo i{width:38px;height:38px;border-radius:12px;display:block;flex:none;font-style:normal;box-shadow:4px 4px 0 var(--sun);overflow:hidden}.logo i svg{width:100%;height:100%;display:block}
 .btn{border:0;border-radius:14px;padding:12px 22px;font-weight:700;font-size:16px;background:var(--green);color:#fff;text-decoration:none;display:inline-block;transition:transform .15s,background .15s}
 .btn:hover{background:var(--green2);transform:translateY(-2px)}
 .btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
@@ -182,7 +182,7 @@ textarea{min-height:90px;resize:vertical}
 @media(max-width:800px){.shell{grid-template-columns:minmax(0,1fr)}.main{margin:0}}
 .l-copy h1 em{background:var(--sun);padding:.04em .2em .1em;border-radius:.22em;line-height:1.2;display:inline-block;white-space:nowrap;margin:0 .04em}
 .nav{gap:10px;flex-wrap:nowrap}.nav .row{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;margin:0}
-@media(max-width:800px){.nav{padding:12px 0}.nav .logo{font-size:17px;gap:8px}.nav .logo i{width:32px;height:32px;font-size:17px;border-radius:10px}.nav .btn.sm{padding:8px 12px;font-size:13px;white-space:nowrap}.l-copy h1{line-height:1.55}}
+@media(max-width:800px){.nav{padding:12px 0}.nav .logo{font-size:17px;gap:8px}.nav .logo i{width:32px;height:32px;border-radius:9px}.nav .btn.sm{padding:8px 12px;font-size:13px;white-space:nowrap}.l-copy h1{line-height:1.55}}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
 .price.l-one{grid-template-columns:1fr}
 .tier{display:flex;flex-direction:column;position:relative}
@@ -198,3 +198,18 @@ textarea{min-height:90px;resize:vertical}
 .price.l-one h3{grid-area:h;margin:0}.price.l-one .big{grid-area:b}.price.l-one ul{grid-area:u;margin:0;columns:2;column-gap:28px}.price.l-one .btn{grid-area:a}
 @media(max-width:800px){.price.l-one .card{display:block}.price.l-one ul{columns:1;margin:14px 0}}
 .l-copy h1{text-wrap:balance}.nw{white-space:nowrap}
+
+/* managed page offer band */
+.l-managed-box{background:#14213d;color:#fff;border-radius:26px;padding:34px 30px;box-shadow:8px 8px 0 var(--sun)}
+.l-managed-tag{display:inline-block;background:var(--sun);color:#14213d;font-weight:800;padding:6px 14px;border-radius:999px;font-size:14px}
+.l-managed-box h2{color:#fff;margin:14px 0 8px}
+.l-managed-box .l-sub{color:#cfd6e6;margin:0 0 14px}
+.l-managed-price{font-size:42px;font-weight:900;color:#fff;margin:6px 0 4px;line-height:1.1}
+.l-managed-price small{font-size:18px;font-weight:700;color:#cfd6e6}
+.l-managed-list{list-style:none;padding:0;margin:14px 0 0}
+.l-managed-list li{position:relative;padding:9px 30px 9px 0;line-height:1.7;border-bottom:1px solid rgba(255,255,255,.1)}
+.l-managed-list li:before{content:"✓";position:absolute;right:0;top:9px;color:#7ee2a8;font-weight:900}
+.l-managed-scope{background:rgba(255,255,255,.09);border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.8;color:#eef2f8;margin:16px 0 10px}
+.l-managed-dist{font-size:15px;line-height:1.8;color:#cfd6e6;margin:0 0 18px}
+.l-managed-box .btn{margin-top:4px}
+.l-managed-pay{font-size:14px;color:#cfd6e6;margin:12px 0 0}
