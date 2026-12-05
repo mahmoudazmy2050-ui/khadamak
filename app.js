@@ -8,7 +8,7 @@ const DB={get(){try{return JSON.parse(localStorage.getItem('kw')||'{}')}catch(e)
 let S=DB.get();S.items=S.items||[];S.chat=S.chat||[];S.used=S.used||0;
 const save=()=>DB.set(S);
 const A=document.getElementById('app');
-const MK="<svg viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M112 40 h288 a72 72 0 0 1 72 72 v232 a72 72 0 0 1 -72 72 h-176 l-104 84 v-84 h-8 a72 72 0 0 1 -72 -72 v-232 a72 72 0 0 1 72 -72 z\" fill=\"#128c5a\"/><circle cx=\"168\" cy=\"214\" r=\"30\" fill=\"#fff\"/><circle cx=\"256\" cy=\"214\" r=\"30\" fill=\"#fff\"/><circle cx=\"344\" cy=\"214\" r=\"30\" fill=\"#fff\"/></svg>";
+const MK="<svg viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"256\" cy=\"256\" r=\"256\" fill=\"#128c5a\"/><path d=\"M150 150 h212 a44 44 0 0 1 44 44 v150 a44 44 0 0 1 -44 44 h-150 l-62 52 v-52 h-4 a44 44 0 0 1 -44 -44 v-150 a44 44 0 0 1 44 -44 z\" fill=\"#fff\"/><circle cx=\"196\" cy=\"252\" r=\"23\" fill=\"#2ECC71\"/><circle cx=\"262\" cy=\"252\" r=\"23\" fill=\"#0A7CFF\"/><circle cx=\"328\" cy=\"252\" r=\"23\" fill=\"#E0218A\"/><circle cx=\"402\" cy=\"132\" r=\"58\" fill=\"#14213d\"/><path d=\"M404 92 l13 26 26 13 -26 13 -13 26 -13 -26 -26 -13 26 -13z\" fill=\"#F4A62A\"/></svg>";
 const go=h=>{location.hash=h};
 const route=()=>(location.hash||'#/').slice(1);
 
