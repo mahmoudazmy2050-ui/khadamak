@@ -8,6 +8,7 @@ const DB={get(){try{return JSON.parse(localStorage.getItem('kw')||'{}')}catch(e)
 let S=DB.get();S.items=S.items||[];S.chat=S.chat||[];S.used=S.used||0;
 const save=()=>DB.set(S);
 const A=document.getElementById('app');
+const MK="<svg viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M112 40 h288 a72 72 0 0 1 72 72 v232 a72 72 0 0 1 -72 72 h-176 l-104 84 v-84 h-8 a72 72 0 0 1 -72 -72 v-232 a72 72 0 0 1 72 -72 z\" fill=\"#128c5a\"/><circle cx=\"168\" cy=\"214\" r=\"30\" fill=\"#fff\"/><circle cx=\"256\" cy=\"214\" r=\"30\" fill=\"#fff\"/><circle cx=\"344\" cy=\"214\" r=\"30\" fill=\"#fff\"/></svg>";
 const go=h=>{location.hash=h};
 const route=()=>(location.hash||'#/').slice(1);
 
@@ -20,7 +21,7 @@ S.items=(it.data||[]).map(x=>({id:x.id,kind:x.kind,text:x.text,status:x.status,a
 function payHTML(id,email){const t=encodeURIComponent('عملت تحويل إنستاباي. اسم الباقة: '+(email?' الإيميل: '+email:''));return `<div class="paybox"><div class="pay-actions"><a class="btn" target="_blank" rel="noopener" href="https://ipn.eg/S/mahmoudazmy2050/instapay/94jp4j">ادفع على إنستاباي</a><div class="handle"><span>أو حوّل على العنوان:</span><div class="ig"><input readonly dir="ltr" id="${id}" value="mahmoudazmy2050@instapay" onclick="this.select()"><button class="btn alt sm" type="button" onclick="var i=document.getElementById('${id}');i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).catch(function(){document.execCommand('copy')});this.textContent='اتنسخ ✅'">انسخ</button></div></div><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/201274316731?text=${t}">ابعت صورة التحويل على واتساب</a></div><div class="qrcol"><img class="qr" src="${QR_URI}" width="486" height="510" alt="QR إنستاباي للتحويل إلى mahmoudazmy2050@instapay"><p class="note">أو افتح تطبيق إنستاباي وامسح الكود.</p></div></div>`}
 function landing(){A.innerHTML=`<div class="lp">
 <div class="wrap">
-<nav class="nav"><a class="logo" href="#/"><i>خ</i> خدامك واتساب</a>
+<nav class="nav"><a class="logo" href="#/"><i>${MK}</i> خدامك واتساب</a>
 <div class="row"><a class="btn alt sm" href="#/login">دخول</a><a class="btn sm" href="#/signup">جرّبه ببلاش</a></div></nav>
 
 <section class="l-hero">
@@ -66,9 +67,9 @@ function landing(){A.innerHTML=`<div class="lp">
 <use href="#q1" stroke="#f4a62a"/><use href="#q2" stroke="#f4a62a"/><use href="#q3" stroke="#f4a62a"/><use href="#q4" stroke="#f4a62a"/></g>
 <circle r="5" fill="#25d366"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
 <g fill="#f4a62a" stroke="#14213d" stroke-width="1.5"><circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#q1"/></animateMotion></circle><circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin=".4s"><mpath href="#q2"/></animateMotion></circle><circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin=".8s"><mpath href="#q3"/></animateMotion></circle><circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#q4"/></animateMotion></circle></g>
-<g transform="translate(70 52)" opacity=".5"><circle r="34" fill="#25d366" stroke="#14213d" stroke-width="3"/><path d="M-14 15 L-11 6 A15 15 0 1 1 -3 14 Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M-5 -6 q-2 2 0 6 q4 6 8 6 q2-1 2-3 l-3-2 -2 2 q-3-1 -5-5 l2-2 -2-3z" fill="#fff"/><text y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#14213d">واتساب</text><text y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#b4590a">لسه</text></g>
-<g transform="translate(200 52)" opacity=".5"><circle r="34" fill="#0a7cff" stroke="#14213d" stroke-width="3"/><path d="M0 -17 C-10 -17 -18 -10 -18 0 C-18 6 -15 11 -10 14 L-10 19 L-4 16 C-3 16 -1 17 0 17 C10 17 18 10 18 0 C18 -10 10 -17 0 -17Z" fill="#fff"/><path d="M-10 5 L-3 -3 L1 1 L9 -6 L2 3 L-2 -1 Z" fill="#0a7cff"/><text y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#14213d">ماسنجر</text><text y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#b4590a">لسه</text></g>
-<g transform="translate(330 52)" opacity=".5"><circle r="34" fill="url(#ig2)" stroke="#14213d" stroke-width="3"/><rect x="-15" y="-15" width="30" height="30" rx="9" fill="none" stroke="#fff" stroke-width="3.2"/><circle r="7" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="9" cy="-9" r="2.2" fill="#fff"/><text y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#14213d">إنستجرام</text><text y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#b4590a">لسه</text></g>
+<g transform="translate(70 52)" opacity=".5"><circle r="34" fill="#25d366" stroke="#14213d" stroke-width="3"/><path transform="translate(-18,-18) scale(1.5)" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="#fff"/><text y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#14213d">واتساب</text><text y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#b4590a">لسه</text></g>
+<g transform="translate(200 52)" opacity=".5"><circle r="34" fill="#0a7cff" stroke="#14213d" stroke-width="3"/><path transform="translate(-15,-15) scale(1.25)" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#fff"/><text y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#14213d">ماسنجر</text><text y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#b4590a">لسه</text></g>
+<g transform="translate(330 52)" opacity=".5"><circle r="34" fill="url(#ig2)" stroke="#14213d" stroke-width="3"/><path transform="translate(-15,-15) scale(1.25)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="#fff"/><text y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#14213d">إنستجرام</text><text y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#b4590a">لسه</text></g>
 <g transform="translate(200 272)"><circle class="l-pulse" r="66" fill="#128c5a" fill-opacity=".18"/><circle r="64" fill="#128c5a" stroke="#14213d" stroke-width="4"/><circle r="52" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 7"/><text y="14" text-anchor="middle" font-size="52" font-weight="800" fill="#fff">خ</text><text y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#14213d">خدامك</text></g>
 <g font-size="13" font-weight="700" fill="#14213d" text-anchor="middle">
 <g transform="translate(12 384)"><rect width="88" height="40" rx="12" fill="#fff" stroke="#14213d" stroke-width="2.5"/><text x="44" y="26">بوست</text></g>
@@ -135,6 +136,18 @@ ${tiersHTML()}
 ${payHTML('ipb','')}</div>
 </section>
 
+<section class="sec rv" id="l-managed"><div class="l-managed-box">
+<span class="l-managed-tag">خدمة بإيدينا، مش اشتراك</span>
+<h2>صفحة إدارة</h2>
+<p class="l-sub">مش عايز تفتح صفحتك كل يوم؟ سيبها علينا.</p>
+<div class="l-managed-price">550 جنيه <small>في الشهر</small></div>
+<ul class="l-managed-list"><li>٣٠ تصميم في الشهر لصفحتك.</li><li>بنرد على كل الشاتات والكومنتات على صفحة فيسبوك.</li><li>ولما إنستجرام يفتح، بنرد على شاتاته وكومنتاته كمان.</li></ul>
+<p class="l-managed-scope">الرد على الشاتات والكومنتات على صفحة فيسبوك بس. رسايل واتساب مش داخلة في الخدمة.</p>
+<p class="l-managed-dist">دي خدمة بنعملها بإيدينا. اشتراكات التطبيق فوق تفضل زي ما هي، بتشتغل بنفسك.</p>
+<a class="btn sun" href="https://wa.me/201274316731" target="_blank" rel="noopener">كلمنا على واتساب</a>
+<p class="l-managed-pay">الدفع شهري بإنستاباي.</p>
+</div></section>
+
 <section class="sec rv"><h2>أسئلة بتتسأل</h2>
 <details><summary>هل بينشر من غير ما أوافق؟</summary><p>لأ. كل حاجة بتطلع مسودة وإنت اللي توافق أو تعمل نسخة تانية أو تلغي.</p></details>
 <details><summary>هل بيشتغل على أكتر من قناة؟</summary><p>دلوقتي القناة الشغالة هي شات الموقع. واتساب هيتفتح لما نركّب رقم واتساب بيزنس رسمي، وماسنجر وإنستجرام بعد ما ميتا توافق، وهيتضافوا من غير ما تدفع زيادة.</p></details>
@@ -149,7 +162,7 @@ ${payHTML('ipb','')}</div>
 setTimeout(()=>{const els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){return}const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});els.forEach(e=>{e.classList.add('pre');io.observe(e)})},0)}
 
 /* ---------- Auth ---------- */
-function signup(){A.innerHTML=`<div class="wrap"><nav class="nav"><a class="logo" href="#/"><i>خ</i> خدامك واتساب</a></nav>
+function signup(){A.innerHTML=`<div class="wrap"><nav class="nav"><a class="logo" href="#/"><i>${MK}</i> خدامك واتساب</a></nav>
 <form class="auth" id="f"><h2>سجّل وجرّب ببلاش</h2><p class="note">24 ساعة مجانًا على الموقع. من غير كارت.</p>
 <label>الاسم</label><input name="name" required>
 <label>الإيميل</label><input name="email" type="email" required>
@@ -169,7 +182,7 @@ const {error:e2}=await sb.from('profiles').insert({id:data.user.id,name:d.name,p
 if(e2){$('#e').textContent='مشكلة في حفظ البيانات: '+e2.message;btn.disabled=false;return}
 await loadAll();go('#/onboard');return}
 S.user={name:d.name,email:d.email,phone:ph,city:d.city,trialStart:Date.now()};save();go('#/onboard')}}
-function login(){A.innerHTML=`<div class="wrap"><nav class="nav"><a class="logo" href="#/"><i>خ</i> خدامك واتساب</a></nav>
+function login(){A.innerHTML=`<div class="wrap"><nav class="nav"><a class="logo" href="#/"><i>${MK}</i> خدامك واتساب</a></nav>
 <form class="auth" id="f"><h2>دخول</h2><label>الإيميل</label><input name="email" type="email" required>
 ${sb?'<label>كلمة السر</label><input name="password" type="password" required>':''}
 <div class="err" id="e"></div><button class="btn" style="width:100%">ادخل</button>
@@ -180,7 +193,7 @@ if(S.user&&S.user.email===m){go('#/app')}else $('#e').textContent='مفيش حس
 
 /* ---------- Onboarding ---------- */
 function onboard(){if(!S.user)return go('#/signup');const b=S.biz||{};
-A.innerHTML=`<div class="wrap"><nav class="nav"><a class="logo" href="#/"><i>خ</i> خدامك واتساب</a></nav>
+A.innerHTML=`<div class="wrap"><nav class="nav"><a class="logo" href="#/"><i>${MK}</i> خدامك واتساب</a></nav>
 <form class="auth" id="f" style="max-width:560px"><h2>عرّف خدامك بنشاطك</h2><p class="note">دقيقتين هنا، وكل حاجة بعدها هتشبهك.</p>
 <label>اسم النشاط</label><input name="name" value="${esc(b.name)}" required>
 <label>بتشتغل في إيه؟</label><select name="kind">${['مطعم / كافيه','محل ملابس','صالون / تجميل','عيادة / خدمات طبية','محل ورد / هدايا','خدمات صيانة وتوصيل','دروس / تعليم','عقارات','أخرى'].map(k=>`<option ${b.kind===k?'selected':''}>${k}</option>`).join('')}</select>
@@ -217,7 +230,7 @@ return {text:GEN[kind](S.biz,u)}}
 /* ---------- App shell ---------- */
 function trialInfo(){const left=Math.max(0,Math.ceil((S.user.trialStart+CONFIG.TRIAL_DAYS*864e5-Date.now())/36e5));return{hours:left,msgs:Math.max(0,CONFIG.TRIAL_MESSAGES-S.used),over:S.plan==='paid'?false:(left<=0||S.used>=CONFIG.TRIAL_MESSAGES)}}
 function shell(active,html){const t=trialInfo();const L=[['app','المحادثة'],['tasks','المهام والموافقات'],['library','المكتبة'],['report','التقرير'],['biz','نشاطي'],['wa','القنوات'],['plans','الباقات']];
-A.innerHTML=`<div class="shell"><aside class="side"><a class="logo" href="#/"><i>خ</i> خدامك</a>${L.map(([k,n])=>`<a href="#/${k}" class="${k===active?'on':''}">${n}</a>`).join('')}
+A.innerHTML=`<div class="shell"><aside class="side"><a class="logo" href="#/"><i>${MK}</i> خدامك</a>${L.map(([k,n])=>`<a href="#/${k}" class="${k===active?'on':''}">${n}</a>`).join('')}
 <div class="trial">تجربة مجانية<br><b>${t.hours} ساعة</b> و <b>${t.msgs} طلب</b> متبقيين</div></aside><main class="main">${html}</main></div>`}
 function guard(){if(!S.user){go('#/signup');return false}if(!S.biz){go('#/onboard');return false}return true}
 
