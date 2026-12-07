@@ -214,7 +214,7 @@ const GEN={
 post(b,u){const hook=pick([`${b.name}... ${b.what.split('\n')[0]} 👌`,`كل يوم جديد مع ${b.name} 🌟`,`سؤال: آخر مرة جربت ${b.what.split('\n')[0]}؟`]);
 const tail=b.offer?`\n${b.offer}`:'';const extra=u?`\n${u}`:'';
 const t=b.tone==='محترف ورسمي'?'نلتزم بالجودة وحسن الخدمة.':b.tone==='فخم وهادي'?'تجربة تستحق الاهتمام.':'وعلى طول معاك بإيدينا 😉';
-return `${hook}${extra}${tail}\n${t}\n${cta(b)}\n#${b.kind.split(' ')[0].replace(/\W/g,'')} #${S.user.city.replace(/\s/g,'_')}`},
+const tag=v=>String(v||'').split(/[\s/،,]+/)[0].replace(/[^\p{L}\p{N}]/gu,'');return `${hook}${extra}${tail}\n${t}\n${cta(b)}\n#${tag(b.kind)} #${tag(S.user.city)}`},
 ad(b,u){return `🔥 عرض من ${b.name}\n${b.what.split('\n')[0]}\n${b.offer||'اسأل عن عرض الأسبوع'}\n${u?u+'\n':''}العرض لفترة محدودة، متفوتش الفرصة.\n👈 ${cta(b)}`},
 reply(b,u){const msg=u||'عايز أعرف الأسعار';return `أهلًا بحضرتك 🌷 شكرًا إنك تواصلت مع ${b.name}.\n${b.offer?'بالنسبة للأسعار والعروض: '+b.offer+'\n':''}تحب نكمل على واتساب ${b.wa} ونحدد المطلوب؟\n(ده رد على: «${msg.slice(0,60)}»)`},
 plan(b){const d=['السبت: بوست تعريفي عن '+b.what.split('\n')[0],'الأحد: صورة قبل وبعد أو من وراء الكواليس','الاتنين: عرض الأسبوع ('+(b.offer||'حدد عرض')+')','التلات: رأي عميل أو تقييم','الأربع: نصيحة مفيدة لعملائك','الخميس: بوست تفاعلي (سؤال أو تصويت)','الجمعة: تذكير بالعرض وآخر ميعاد للطلب'];return 'خطة أسبوع '+b.name+':\n'+d.map(x=>'• '+x).join('\n')},
