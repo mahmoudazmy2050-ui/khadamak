@@ -68,7 +68,7 @@ textarea{min-height:90px;resize:vertical}
 .send{display:flex;gap:8px;padding:12px;border-top:2px solid var(--line)}
 .send input{flex:1}
 .draft{background:#fff;border:2px dashed var(--green);border-radius:14px;padding:12px;margin-top:6px}
-.draft textarea{min-height:120px;margin:8px 0}
+.draft textarea{min-height:120px;margin:8px 0;field-sizing:content;max-height:60vh}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .item{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px;margin-bottom:12px}
 .item small{color:var(--ink2)}
