@@ -257,7 +257,7 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>ask(c.dataset.k,''))
 $('#sf').onsubmit=e=>{e.preventDefault();const v=$('#in').value.trim();if(!v)return;$('#in').value='';
 const kind=/إعلان|اعلان/.test(v)?'ad':/رد|عميل|رسالة|رسالة/.test(v)&&!/بوست/.test(v)?'reply':/خطة|خطه/.test(v)?'plan':/تقرير/.test(v)?'report':'post';ask(kind,v)}}
 function itemCtl(i){const it=S.items[i];if(it.status!=='draft')return `<div><span class="tag ${it.status==='approved'?'ok':''}">${it.status==='approved'?'اتوافق عليه':'اتلغى'}</span></div>`;
-return `<div class="draft"><b>${KIND[it.kind]}</b><textarea id="t${i}">${esc(it.text)}</textarea><div class="row"><button type="button" class="btn sm" data-a="ok" data-i="${i}">✅ موافق</button><button type="button" class="btn sm alt" data-a="edit" data-i="${i}">✏️ احفظ التعديل</button><button type="button" class="btn sm red" data-a="no" data-i="${i}">❌ لغي</button></div></div>`}
+return `<div class="draft"><b>${KIND[it.kind]}</b><textarea id="t${i}" rows="${Math.min(14,Math.max(4,Math.ceil((it.text||'').length/42)))}">${esc(it.text)}</textarea><div class="row"><button type="button" class="btn sm" data-a="ok" data-i="${i}">✅ موافق</button><button type="button" class="btn sm alt" data-a="edit" data-i="${i}">✏️ احفظ التعديل</button><button type="button" class="btn sm red" data-a="no" data-i="${i}">❌ لغي</button></div></div>`}
 async function persist(it){if(sb&&it.id)await sb.from('items').update({text:it.text,status:it.status}).eq('id',it.id)}
 function act(i,a,done){const it=S.items[i];const ta=document.getElementById('t'+i);if(ta)it.text=ta.value;
 if(a==='ok'){it.status='approved';S.chat.push({r:'b',t:'تمام ✅ اتحفظت في المكتبة. انسخها وانشرها على صفحتك.'})}
